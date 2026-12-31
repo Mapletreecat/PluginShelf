@@ -14,6 +14,7 @@ internal static class Icon
     public const char LayoutList = '\uec14';
     public const char Link = '\ueade';
     public const char List = '\ueb6a';
+    public const char RulerMeasure = '\uf291';
     public const char Settings = '\ueb20';
     public const char Sitemap = '\ueb9d';
     public const char SortByName = '\uef18';
