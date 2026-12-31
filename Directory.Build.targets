@@ -1,0 +1,9 @@
+<Project>
+  <PropertyGroup>
+    <EnableSourceLink>false</EnableSourceLink>
+    <PluginsRoot>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..'))</PluginsRoot>
+    <PathMap Condition="'$(PathMap)' != ''">$(PathMap),</PathMap>
+    <PathMap>$(PathMap)$(PluginsRoot)=/_</PathMap>
+    <PathMap Condition="'$(USERPROFILE)' != ''">$(PathMap),$(USERPROFILE)=/home</PathMap>
+  </PropertyGroup>
+</Project>

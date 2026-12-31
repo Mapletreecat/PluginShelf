@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+  <PropertyGroup>
+    <Version>1.0.0.0</Version>
+    <OutputPath>..\bin\</OutputPath>
+    <Nullable>enable</Nullable>
+    <UseTablerIcons>true</UseTablerIcons>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <StyleFolder>..\..\PluginStyle\</StyleFolder>
+    <StyleFolder Condition="!Exists('$(StyleFolder)PluginStyle.props')">..\PluginStyle\</StyleFolder>
+  </PropertyGroup>
+  <Import Project="$(StyleFolder)PluginStyle.props" />
+
+  <Target Name="CopyManifestToIntermediate" AfterTargets="DefaultDalamudPackagerRelease">
+    <Copy SourceFiles="$(OutDir)$(AssemblyName).json" DestinationFolder="$(IntermediateOutputPath)" />
+  </Target>
+</Project>

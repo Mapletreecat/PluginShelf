@@ -1,0 +1,9 @@
+{
+  "Author": "Mapletreecat",
+  "Name": "Plugin Shelf",
+  "Punchline": "Sort your plugins into folders.",
+  "Description": "Sort your plugins into folders.",
+  "InternalName": "PluginShelf",
+  "ApplicableVersion": "any",
+  "Tags": [ "Plugins", "Folders", "Organise" ]
+}

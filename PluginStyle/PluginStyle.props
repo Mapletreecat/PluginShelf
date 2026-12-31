@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)*.cs" LinkBase="PluginStyle" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(UseTablerIcons)' == 'true'">
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Tabler\tabler-icons-outline.ttf" LogicalName="PluginStyle.Tabler.ttf" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)Tabler\LICENSE" LogicalName="PluginStyle.Tabler.LICENSE" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="images\icon.png" />
+    <Content Include="$(MSBuildProjectDirectory)\images\icon.png" Link="images\icon.png" CopyToOutputDirectory="PreserveNewest" Condition="Exists('$(MSBuildProjectDirectory)\images\icon.png')" />
+  </ItemGroup>
+  <Target Name="CopyIconToIntermediate" AfterTargets="CopyFilesToOutputDirectory" Condition="Exists('$(MSBuildProjectDirectory)\images\icon.png')">
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\images\icon.png" DestinationFolder="$(IntermediateOutputPath)images" SkipUnchangedFiles="true" />
+  </Target>
+</Project>
