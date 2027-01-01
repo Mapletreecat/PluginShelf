@@ -804,15 +804,6 @@ internal sealed class MainWindow : StyledWindow
             _shelf.Dirty = true;
         }
 
-        var download = _config.DownloadIcons;
-        if (ImGui.Checkbox("Download plugin icons", ref download))
-        {
-            _config.DownloadIcons = download;
-            _shelf.Dirty = true;
-        }
-
-        Ui.Tooltip("Icons come from the address each plugin lists and are saved on your PC.");
-
         ImGui.AlignTextToFramePadding();
         ImGui.TextUnformatted("Size");
         ImGui.SameLine();

@@ -41,7 +41,6 @@ public sealed class Configuration : IPluginConfiguration
 
     public bool CompactView { get; set; }
     public bool ShowUninstalled { get; set; }
-    public bool DownloadIcons { get; set; } = true;
     public float FolderListWidth { get; set; } = 176;
 
     public float? SizeOverride { get; set; }

@@ -18,7 +18,6 @@ internal sealed class IconCache : IDisposable
     private const string OfficialIconUrl = "https://raw.githubusercontent.com/goatcorp/PluginDistD17/main/{0}/{1}/images/icon.png";
     private const long MaxIconBytes = 4 * 1024 * 1024;
 
-    private readonly Configuration _config;
     private readonly ITextureProvider _textures;
     private readonly IPluginLog _log;
     private readonly string _cacheDirectory;
@@ -30,9 +29,8 @@ internal sealed class IconCache : IDisposable
 
     private readonly Dictionary<string, Task<string?>> _icons = [];
 
-    public IconCache(Configuration config, IDalamudPluginInterface pluginInterface, ITextureProvider textures, IPluginLog log)
+    public IconCache(IDalamudPluginInterface pluginInterface, ITextureProvider textures, IPluginLog log)
     {
-        _config = config;
         _textures = textures;
         _log = log;
         _cacheDirectory = Path.Combine(pluginInterface.ConfigDirectory.FullName, "icons");
@@ -67,8 +65,6 @@ internal sealed class IconCache : IDisposable
                 var file = Path.Combine(_cacheDirectory, Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(url.AbsoluteUri))) + ".img");
                 if (File.Exists(file))
                     icon = Task.FromResult<string?>(file);
-                else if (!_config.DownloadIcons)
-                    return null;
                 else
                     icon = Task.Run(() => DownloadAsync(key, url, file));
             }

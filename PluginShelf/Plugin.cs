@@ -40,7 +40,7 @@ public sealed class Plugin : IDalamudPlugin
             name => _catalog.Installed.TryGetValue(name, out var plugin) ? plugin.Plugin.IsLoaded : null,
             SendToggle,
             () => DateTime.UtcNow);
-        _icons = new IconCache(config, pluginInterface, textures, log);
+        _icons = new IconCache(pluginInterface, textures, log);
         _fonts = new StyleFonts(pluginInterface.UiBuilder, config.SizeOverride, MainWindow.Icons);
         _window = new MainWindow(config, shelf, _catalog, _toggles, _icons, pluginInterface, log, _fonts);
         _windowSystem.AddWindow(_window);
