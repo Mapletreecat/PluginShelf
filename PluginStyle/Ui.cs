@@ -625,7 +625,7 @@ internal sealed class Ui(Accent accent, StyleFonts fonts)
         Action? confirmed = null;
         ImGui.SetNextWindowPos(ImGui.GetWindowPos() + (ImGui.GetWindowSize() / 2), ImGuiCond.Appearing, new Vector2(0.5f));
         using (ImRaii.PushStyle(ImGuiStyleVar.WindowPadding, Px(9, 8)))
-        using (var popup = ImRaii.PopupModal(ConfirmPopup, ImGuiWindowFlags.AlwaysAutoResize | ImGuiWindowFlags.NoTitleBar))
+        using (var popup = ImRaii.Popup(ConfirmPopup))
         {
             if (popup.Success && _confirmation is { } confirmation)
             {

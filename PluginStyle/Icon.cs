@@ -27,6 +27,7 @@ internal static class Icon
     public const char Trash = '\ueb41';
     public const char Unlink = '\ueb46';
     public const char User = '\ueb4d';
+    public const char UserBolt = '\uf9d1';
     public const char UserPlus = '\ueb4b';
 
     public static readonly char[] Shared = [ChevronDown];
