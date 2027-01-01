@@ -9,6 +9,7 @@ internal static class Icon
     public const char ChevronRight = '\uea61';
     public const char Close = '\ueb55';
     public const char Folder = '\ueaad';
+    public const char Gavel = '\uef90';
     public const char History = '\uebea';
     public const char Inbox = '\ueac4';
     public const char LayoutList = '\uec14';
