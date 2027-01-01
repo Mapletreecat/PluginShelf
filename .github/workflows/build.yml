@@ -20,6 +20,7 @@ jobs:
 
       - name: Get Dalamud
         run: |
+          mkdir -p "$HOME/.xlcore/dalamud/Hooks/dev"
           curl -fsSL --retry 3 -o "$RUNNER_TEMP/dalamud.zip" https://goatcorp.github.io/dalamud-distrib/latest.zip
           unzip -q "$RUNNER_TEMP/dalamud.zip" -d "$HOME/.xlcore/dalamud/Hooks/dev"
 
